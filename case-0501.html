@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>SPECIAL INQUIRY — The Vessel</title>
+<style>
+  :root{
+    --paper:#0a0a0c;
+    --paper-raised:#06060a;
+    --ink:#807ed8;
+    --ink-faded:#989eee;
+    --rule:#fefeff;
+    --stamp-red:#9c2b21;
+    --amber:#c5c5c5;
+    --gem:#ff0000;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:"Courier New",Courier,monospace;line-height:1.6;}
+  .scanlines{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,0.025) 0px,rgba(255,255,255,0.025) 1px,transparent 1px,transparent 3px);z-index:50;}
+  .case-wrap{max-width:720px;margin:48px auto;padding:36px 40px 28px;background:var(--paper-raised);border:1px solid var(--rule);position:relative;}
+  .case-header{display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:22px;}
+  .case-heading{min-width:0;}
+  .case-head-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+  h1{font-size:22px;letter-spacing:2px;margin:0 0 4px;color:var(--ink);font-weight:700;}
+  .case-meta{background:rgba(0,0,0,0.82);border:1px solid rgba(156,43,33,0.8);color:#ff5a4d;font-size:10px;line-height:1.7;letter-spacing:1px;text-align:left;padding:8px 10px;min-width:220px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.04);text-shadow:0 0 4px rgba(255,90,77,0.25);}
+  .case-meta strong{color:#ff7d74;font-weight:700;}
+  .case-stamp{display:inline-block;margin:0 0 12px auto;border:2px solid var(--stamp-red);color:var(--stamp-red);background:rgba(156,43,33,0.06);font-size:12px;font-weight:700;letter-spacing:4px;padding:6px 12px;transform:rotate(7deg) skewX(-6deg);opacity:0.9;box-shadow:0 0 0 1px rgba(156,43,33,0.25);}
+  .section-label{font-size:11px;letter-spacing:1.5px;color:var(--amber);margin:26px 0 6px;border-bottom:1px dotted var(--rule);padding-bottom:4px;}
+  p{font-size:14px;margin:0 0 12px;}
+  .redacted{background:#1a1a1a;color:#1a1a1a;padding:0 2px;user-select:none;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px;}
+  th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top;}
+  th{color:var(--ink-faded);font-weight:400;font-size:11px;letter-spacing:0.5px;width:32%;}
+  .multi th{width:auto;}
+
+  .intake-grid{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:8px;}
+  .intake-photos{display:flex;flex-direction:column;gap:10px;flex:0 0 180px;}
+  .mugshot{width:180px;height:220px;border:1px solid var(--rule);background:repeating-linear-gradient(45deg,#17171a 0 6px,#131316 6px 12px);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-faded);font-size:10.5px;letter-spacing:1px;padding:8px;overflow:hidden;position:relative;} 
+  .mugshot img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;}
+  .id-plate{font-size:10px;color:var(--ink-faded);text-align:center;letter-spacing:1px;}
+  .intake-table{flex:1;min-width:260px;}
+
+  .gem-box{border:1px solid var(--gem);background:#0f0b17;padding:14px 16px;margin-bottom:8px;display:flex;gap:16px;align-items:center;}
+  .gem-box svg{flex:0 0 64px;width:64px;height:64px;filter:drop-shadow(0 0 6px rgba(255, 0, 0, 0.7));}
+  .gem-box .gem-text{font-size:12.5px;}
+  .gem-box .gem-text strong{color:var(--gem);letter-spacing:1px;}
+
+  .power-meter{margin:4px 0 8px;}
+  .power-row{display:flex;align-items:center;gap:10px;font-size:11.5px;margin-bottom:5px;}
+  .power-row span.lbl{flex:0 0 150px;color:var(--ink-faded);}
+  .power-bar{flex:1;height:8px;background:#0a0a09;border:1px solid var(--rule);}
+  .power-bar div{height:100%;background:var(--gem);}
+  .power-row span.val{flex:0 0 70px;text-align:right;color:var(--amber);font-size:10.5px;}
+
+  .org-chart{font-family:inherit;font-size:12px;color:var(--ink-faded);background:#09090a;border:1px solid var(--rule);padding:14px 16px;white-space:pre;overflow-x:auto;margin:0 0 8px;}
+
+  .person-card{border:1px solid var(--rule);background:#0a0a09;padding:12px 14px;margin-bottom:10px;display:flex;gap:14px;}
+  .person-card .thumb{flex:0 0 90px;height:110px;border:1px solid var(--rule);background:repeating-linear-gradient(45deg,#1a1a17 0 6px,#161613 6px 12px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:9.5px;color:var(--ink-faded);}
+  .person-card .info{flex:1;font-size:12.5px;}
+  .person-card .info .name{color:var(--amber);font-size:13.5px;letter-spacing:1px;margin-bottom:2px;}
+  .person-card .info .role{color:var(--ink-faded);font-size:11px;margin-bottom:6px;}
+
+  .evidence-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:8px;}
+  .evidence-item{border:1px solid var(--rule);background:#09090a;}
+  .evidence-thumb{height:100px;background:repeating-linear-gradient(135deg,#0f0f17 0 8px,#0c0c12 8px 16px);display:flex;align-items:center;justify-content:center;color:var(--ink-faded);font-size:10px;text-align:center;padding:6px;overflow:hidden;} 
+  .evidence-thumb img{width:100%;height:100%;display:block;object-fit:contain;}
+  .evidence-caption{font-size:10.5px;padding:6px 8px;color:var(--ink);border-top:1px solid var(--rule);}
+  .evidence-tag{display:block;color:var(--amber);font-size:9.5px;letter-spacing:0.5px;margin-bottom:2px;}
+
+  .warning{border:1px solid var(--stamp-red);color:var(--stamp-red);font-size:11.5px;letter-spacing:0.5px;padding:10px 12px;margin:10px 0;}
+
+  .logout-bar{display:flex;align-items:center;border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;}
+  .logout-bar a{font-size:11px;color:var(--ink-faded);text-decoration:underline;margin-right:auto;}
+  .logout-bar button{background:transparent;border:1px solid var(--stamp-red);color:var(--stamp-red);font-family:inherit;font-size:11px;letter-spacing:1.5px;padding:8px 16px;cursor:pointer;}
+  .logout-bar button:hover{background:var(--stamp-red);color:var(--paper);}
+  .footnote{font-size:10.5px;color:var(--ink-faded);text-align:center;margin-top:20px;font-style:italic;}
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<div class="case-wrap">
+  <div class="case-header">
+    <div class="case-heading">
+      <h1>SPECIAL INQUIRY: THE VESSEL</h1>
+      <div style="font-size:12px; color:var(--ink-faded); letter-spacing:1px;">
+        CASE FILE NO. 0501 — ANOMALOUS POWER DIVISION
+      </div>
+    </div>
+    <div class="case-head-right">
+      <div class="case-stamp">EYES ONLY</div>
+      <div class="case-meta">
+        Status: <strong>ACTIVE — HIGH THREAT</strong><br>
+        Clearance: BADGE ID <strong>MaatZikora</strong><br>
+        Accessed: <span id="access-time"></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Subject Overview</p>
+  <div class="intake-grid">
+    <div class="intake-photos">
+      <div class="mugshot"><img src="wanted-poster/pictures/ego.png" alt="Ego Long"></div>
+      <div class="id-plate">POLICE SKETCH<p>THE VESSEL — 0501</div>
+    </div>
+    <table class="intake-table">
+      <tr><th>Name / Alias</th><td>Huang 'Ego' Long — known to investigators as "The Vessel"</td></tr>
+      <tr><th>Alleged Rank</th><td>Capo</td></tr>
+      <tr><th>Classification</th><td>Gem-bound individual</td></tr>
+      <tr><th>Age</th><td><span class="redacted">19</span> (apparent)</td></tr>
+      <tr><th>Origin</th><td>Modified by Dr. Anansi (see below)</td></tr>
+      <tr><th>Last Known Location</th><td><span class="redacted">Colsino</span></td></tr>
+      <tr><th>Affiliation</th><td>Bonded Talon (suspected asset)</td></tr>
+      <tr><th>Voluntary Status</th><td>Unknown</td></tr>
+    </table>
+  </div>
+
+  <p class="section-label">Power Source</p>
+  <div class="gem-box">
+    <svg viewBox="0 0 100 100"><polygon points="50,6 86,34 74,88 26,88 14,34" fill="#ff0000" fill-opacity="0.2" stroke="#ff0000" stroke-width="2"/><polyline points="14,34 50,50 86,34" fill="none" stroke="#ff0000" stroke-width="1.5"/><polyline points="50,50 50,6" fill="none" stroke="#ff0000" stroke-width="1.5"/><polyline points="50,50 26,88" fill="none" stroke="#ff0000" stroke-width="1.5"/><polyline points="50,50 74,88" fill="none" stroke="#ff0000" stroke-width="1.5"/></svg>
+    <div class="gem-text">
+      <strong>THE GEM</strong> — Origin unknown, believed to be related to a deity. Believed to be embedded in or fused with the subject. Source of all observed anomalous output. Removal has not been attempted and may be fatal to the host, the gem, or both. Causes an extreme egotistical persona.
+    </div>
+  </div>
+
+  <p class="section-label">Observed Capabilities</p>
+  <div class="power-meter">
+    <div class="power-row"><span class="lbl">Raw Output</span><div class="power-bar"><div style="width:96%"></div></div><span class="val">EXTREME</span></div>
+    <div class="power-row"><span class="lbl">Control</span><div class="power-bar"><div style="width:35%"></div></div><span class="val">UNSTABLE</span></div>
+    <div class="power-row"><span class="lbl">Range</span><div class="power-bar"><div style="width:70%"></div></div><span class="val">HIGH</span></div>
+    <div class="power-row"><span class="lbl">Duration / Stamina</span><div class="power-bar"><div style="width:55%"></div></div><span class="val">UNKNOWN</span></div>
+  </div>
+  <p>
+    Host seems to have a separated personality from the Gem itself. It has been witnessed that his eyes and personality changes when the Gem decides to take over. It is unknown whether this is consentual by the host or if the Gem has its own will.
+  </p>
+
+  <div class="warning">
+    ⚠ THREAT FLAG: Do not engage without specialist support. Subject is considered highly dangerous and unpredictable. All personnel are advised to maintain a safe distance and avoid direct confrontation.
+  </div>
+
+
+
+  <p class="section-label">Creator — Person of Interest</p>
+  <div class="person-card">
+    <div class="mugshot"><img src="wanted-poster/pictures/anansi.png" alt="Dr. Anansi"></div>
+    
+    <div class="info">
+      <div class="name">DR. ANANSI</div>
+      <div class="role">Former researcher · Suspected architect of the Vessel</div>
+      Suspected of kidnapping victims and performing unauthorized experiments to create gem-bound individuals. Believed to have asexually reproduced himself to be able to safely conduct experiments without risk of being killed. Current state and whereabouts unknown.
+      <br><br>
+      <strong style="color:var(--amber);">Status:</strong> Wanted for questioning<br>
+      <strong style="color:var(--amber);">Possible charges:</strong> Unlawful experimentation, unlawful confinement, conspiracy, kidnapping, assault, and multiple counts of murder.
+    </div>
+  </div>
+
+  <p class="section-label">The Cult — The Ego Cult</p>
+  <p>
+    A secretive group believed to revere the Gem as a divine relic. Suspected of sheltering Dr. Anansi, funding his research, and keeping the Vessel under watch.
+  </p>
+  <pre class="org-chart">
+              [ OBOHA ]
+            Leader of the cult
+                    |
+        +-----------+-----------+
+        |                       |
+  [ DR. ANANSI ]           [ CHILDREN ]
+   Chief Researcher  Asexually reproduced copies of Oboha
+
+  </pre>
+
+  <table class="multi">
+    <tr><th>Member</th><th>Role</th><th>Notes</th></tr>
+    <tr><td>Oboha</td><td>Cult leader</td><td>Cockroach, immortal and capable of asexually reproducing</td></tr>
+    <tr><td>Dr. Anansi</td><td>Chief researcher</td><td>Merger of the Vessel; core of the operation, also capable of asexually reproducing</td></tr>
+    <tr><td>Children</td><td>Reproduced members</td><td>Asexually created copies of Oboha</td></tr>
+  </table>
+
+  <p class="section-label">Evidence Log</p>
+  <div class="evidence-grid">
+    <div class="evidence-item"><div class="evidence-thumb"><img src="wanted-poster/pictures/haung.png" alt="Huang Long"></div><div class="evidence-caption"><span class="evidence-tag">EX-101</span>Missing person report for Huang Long</div></div>
+    <div class="evidence-item"><div class="evidence-thumb">IMAGE NOT<br>ON FILE</div><div class="evidence-caption"><span class="evidence-tag">EX-102</span>Research notes, Dr. Anansi</div></div>
+    <div class="evidence-item"><div class="evidence-thumb">IMAGE NOT<br>ON FILE</div><div class="evidence-caption"><span class="evidence-tag">EX-103</span>One of Dr. Anansi's corpses in the abandoned facility</div></div>
+    <div class="evidence-item"><div class="evidence-thumb">IMAGE NOT<br>ON FILE</div><div class="evidence-caption"><span class="evidence-tag">EX-104</span>Vessel seen using its powers</div></div>
+  </div>
+
+  <p class="section-label">Timeline</p>
+  <table class="multi">
+    <tr><th>Date</th><th>Event</th><th>Source</th></tr>
+    <tr><td>2026</td><td>Dr. Anansi kidnaps Huang Long</td><td>Missing person report</td></tr>
+    <tr><td>2037</td><td>Huang Long is seen again in the Colsino</span></td><td>Witness</td></tr>
+    <tr><td>2037</td><td>Authorities investigate the abandoned facility</td><td>Police Report</td></tr>
+    <tr><td>2038</td><td>Huang Long is spotted once again with Dusk Maktub</td><td>Surveillance</td></tr>
+  </table>
+
+  <p class="section-label">Investigator's Note</p>
+  <p>
+    Evidence suggests the Vessel is a victim of the cult. Recommend treating the subject as both a threat and a person in need of rescue. Priority objectives: locate Dr. Anansi and the cult, and establish whether the gem can be separated from the host without killing them.
+  </p>
+
+  <div class="logout-bar">
+    <a href="files.html">&larr; Back to folder</a>
+    <button onclick="endSession()">END SESSION</button>
+  </div>
+
+  <div class="footnote">This file is a work of fiction. Any resemblance to real persons or organizations is coincidental.</div>
+</div>
+
+<script>
+document.getElementById("access-time").textContent = new Date().toLocaleString();
+function endSession(){
+  document.querySelector('.case-wrap').style.opacity='0.15';
+  document.querySelector('.case-wrap').style.pointerEvents='none';
+  const n=document.createElement('div');
+  n.textContent='SESSION TERMINATED';
+  n.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#9c2b21;font-family:monospace;font-size:20px;letter-spacing:4px;z-index:100;';
+  document.body.appendChild(n);
+}
+</script>
+</body>
+</html>
