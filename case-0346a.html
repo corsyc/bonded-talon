@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ANOMALY FILE — Rufous</title>
+  <style>
+    :root {
+      --paper: #09090d;
+      --raised: #07070b;
+      --ink: #918ce8;
+      --faded: #aaa8e6;
+      --rule: #e8e7f2;
+      --red: #a52e32;
+      --amber: #c9c5d8;
+      --green: #9da98b;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.6
+    }
+
+    body {
+      padding: 1px
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px)
+    }
+
+    .case-wrap {
+      max-width: 760px;
+      margin: 42px auto;
+      padding: 34px 38px 28px;
+      background: var(--raised);
+      border: 1px solid var(--rule);
+      position: relative;
+      box-shadow: 0 0 28px rgba(111, 102, 220, .08)
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 22px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 18px;
+      margin-bottom: 22px
+    }
+
+    h1 {
+      font-size: 21px;
+      letter-spacing: 2px;
+      margin: 0 0 5px;
+      color: var(--ink)
+    }
+
+    .subtitle {
+      font-size: 11px;
+      color: var(--faded);
+      letter-spacing: 1px
+    }
+
+    .head-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px
+    }
+
+    .stamp {
+      display: inline-block;
+      border: 2px solid var(--red);
+      color: var(--red);
+      font-weight: bold;
+      font-size: 11px;
+      letter-spacing: 3px;
+      padding: 5px 10px;
+      transform: rotate(5deg)
+    }
+
+    .meta {
+      background: #050507;
+      border: 1px solid rgba(165, 46, 50, .8);
+      color: #e16c70;
+      font-size: 10px;
+      line-height: 1.7;
+      letter-spacing: .7px;
+      padding: 8px 10px;
+      min-width: 215px
+    }
+
+    .meta strong {
+      color: #ff9295
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--amber);
+      margin: 26px 0 7px;
+      border-bottom: 1px dotted var(--rule);
+      padding-bottom: 4px
+    }
+
+    p {
+      font-size: 13px;
+      margin: 0 0 11px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin: 0 0 9px
+    }
+
+    th,
+    td {
+      border: 1px solid var(--rule);
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      width: 33%;
+      color: var(--faded);
+      font-weight: normal;
+      font-size: 10.5px;
+      letter-spacing: .4px
+    }
+
+    .notice {
+      border: 1px solid var(--red);
+      color: #df777b;
+      background: rgba(165, 46, 50, .06);
+      font-size: 11px;
+      letter-spacing: .35px;
+      padding: 9px 11px;
+      margin: 12px 0
+    }
+
+    .neutral {
+      border: 1px solid #77728f;
+      color: var(--faded);
+      background: rgba(145, 140, 232, .04);
+      font-size: 11px;
+      padding: 9px 11px;
+      margin: 12px 0
+    }
+
+    .redacted {
+      background: #222;
+      color: #222;
+      padding: 0 3px;
+      user-select: none
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 8px
+    }
+
+    .evidence {
+      border: 1px solid var(--rule);
+      min-height: 94px;
+      padding: 10px;
+      background: #09090e
+    }
+
+    .evidence b {
+      display: block;
+      color: var(--amber);
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 5px
+    }
+
+    .evidence span {
+      font-size: 11px;
+      color: var(--faded)
+    }
+
+    .status {
+      color: var(--green);
+      font-weight: bold
+    }
+
+    ul {
+      padding-left: 19px;
+      margin: 5px 0 10px;
+      font-size: 12px
+    }
+
+    li {
+      margin: 0 0 5px
+    }
+
+    .footer {
+      border-top: 1px solid var(--rule);
+      margin-top: 28px;
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+      font-size: 10px;
+      color: var(--faded)
+    }
+
+    .footer button {
+      background: transparent;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font-family: inherit;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 8px 13px;
+      cursor: pointer
+    }
+
+    .footer button:hover {
+      background: var(--red);
+      color: var(--paper)
+    }
+
+    .footnote {
+      text-align: center;
+      font-size: 10px;
+      color: var(--faded);
+      font-style: italic;
+      margin-top: 18px
+    }
+
+    @media(max-width:620px) {
+      .case-wrap {
+        margin: 12px auto;
+        padding: 23px 17px
+      }
+
+      .case-header {
+        flex-direction: column
+      }
+
+      .head-right {
+        align-items: flex-start
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      th {
+        width: 38%
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #222
+      }
+
+      .case-wrap {
+        margin: 0;
+        max-width: none;
+        background: #fff;
+        border: 1px solid #222;
+        box-shadow: none
+      }
+
+      .scanlines,
+      .footer button {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanlines"></div>
+  <main class="case-wrap" id="case">
+    <header class="case-header">
+      <div>
+        <h1>DIVINE ANOMALY INVESTIGATION</h1>
+        <div class="subtitle">RECORD NO. KP-0346 — SUBJECT RECLASSIFICATION / ACTIVE STUDY</div>
+      </div>
+      <div class="head-right">
+        <div class="stamp">EYES ONLY</div>
+        <div class="meta">
+          FILE STATUS: <strong>ACTIVE INVESTIGATION</strong><br>
+          CLASSIFICATION: <strong>DIVINE ANOMALY</strong><br>
+          ACCESS LEVEL: <strong>RESTRICTED</strong><br>
+          LAST ACCESSED: <span id="access-time"></span>
+        </div>
+      </div>
+    </header>
+
+    <p class="section-label">01 / Subject Identification</p>
+    <table>
+      <tr>
+        <th>Registered Name</th>
+        <td>John Doe</td>
+      </tr>
+      <tr>
+        <th>Known Name / Alias</th>
+        <td>“Rufous the Wolf”</td>
+      </tr>
+      <tr>
+        <th>Species</th>
+        <td>Wolf</td>
+      </tr>
+      <tr>
+        <th>Origin</th>
+        <td><span class="redacted">UNCONFIRMED — INVESTIGATION PENDING</span></td>
+      </tr>
+      <tr>
+        <th>Provisional Nature</th>
+        <td>Deity / Kupua</td>
+      </tr>
+      <tr>
+        <th>Divine Lineage</th>
+        <td>Unknown.</td>
+      </tr>
+      <tr>
+        <th>Current Designation</th>
+        <td>Subject KP-0346</td>
+      </tr>
+    </table>
+
+
+    <p class="section-label">02 / Reclassification Notice</p>
+    <p>
+      After close review of the subject and recent incidents, we, Equity Inquiry, have reasons to claim that the subject is a "Kupua"*
+    </p>
+    <p>
+      The subject is henceforth to be approached as a potential entity of divine origin. This designation
+      remains provisional until supported by repeatable observations, corroborating evidence, or direct
+      confirmation of origin and nature.
+    </p>
+    <div class="neutral">
+      * Look at the file on deities for information regarding this.
+    </div>
+    <div class="notice">
+      ⚠ RECLASSIFICATION DIRECTIVE: All previous instructions to return the subject to psychiatric
+      custody are rescinded. The subject is not to be transferred back to the asylum under this file's
+      authority. 
+    </div>
+
+    <p class="section-label">03 / Primary Investigative Objectives</p>
+    <table>
+      <tr>
+        <th>Objective A</th>
+        <td>Find a way to capture and study the subject.</td>
+      </tr>
+      <tr>
+        <th>Objective B</th>
+        <td>Establish the subject’s origin, including any divine lineage, creator, domain, or associated realm.</td>
+      </tr>
+      <tr>
+        <th>Objective C</th>
+        <td>Identify and document any anomalous or divine capabilities demonstrated by the subject.</td>
+      </tr>
+      <tr>
+        <th>Objective D</th>
+        <td>Assess the limits, conditions, and possible consequences of any observed abilities.</td>
+      </tr>
+      <tr>
+        <th>Objective E</th>
+        <td>Determine whether the subject is aware of their own nature and how they understand it.</td>
+      </tr>
+      <tr>
+        <th>Objective F</th>
+        <td>Establish whether the subject is a danger to the city.</td>
+      </tr>
+    </table>
+
+    <p class="section-label">04 / Research Areas — Pending Verification</p>
+    <div class="grid">
+      <div class="evidence"><b>DIVINE IDENTITY</b><span>Potential title, status, names, aspects, and evidence of worship
+          or recognition.</span></div>
+      <div class="evidence"><b>ORIGIN &amp; LINEAGE</b><span>Birth, creation, ancestry, place of origin, and any
+          connection to a higher entity.</span></div>
+      <div class="evidence"><b>DOMAIN / INFLUENCE</b><span>Possible association with a natural force, concept, place,
+          species, or sphere of influence.</span></div>
+      <div class="evidence"><b>ANOMALOUS CAPABILITIES</b><span>Observed phenomena, activation conditions, range,
+          duration, and limitations.</span></div>
+      <div class="evidence"><b>PHYSICAL EVIDENCE</b><span>Any measurable deviation from expected biological or physical
+          properties.</span></div>
+      <div class="evidence"><b>EXTERNAL RECOGNITION</b><span>Accounts, artifacts, entities, or records that may
+          independently corroborate the classification.</span></div>
+    </div>
+
+    <p class="section-label">06 / Research Protocol</p>
+    <ul>
+      <li>Prioritize observation, documentation, and study.</li>
+      <li>Do not assume the subject's abilities, limits, temperament, or intentions.</li>
+      <li>Do not provoke manifestations solely to obtain a reaction.</li>
+      <li>Any interaction or testing must be documented and reviewed by the assigned research team.</li>
+      <li>Record unexplained events without assigning a divine cause until alternative explanations have been
+        considered.</li>
+      <li>Maintain a clear distinction between the subject's own statements, witness accounts, and verified findings.
+      </li>
+    </ul>
+
+    <p class="section-label">07 / Custody &amp; Institutional Directive</p>
+    <table>
+      <tr>
+        <th>Previous Return Order</th>
+        <td class="status">RESCINDED</td>
+      </tr>
+      <tr>
+        <th>Asylum Transfer</th>
+        <td>Not authorized under this investigation.</td>
+      </tr>
+      <tr>
+        <th>Current File Status</th>
+        <td>Active research and identification.</td>
+      </tr>
+      <tr>
+        <th>Primary Purpose</th>
+        <td>Study of suspected divine nature, origin, and capabilities.</td>
+      </tr>
+      <tr>
+        <th>Containment Status</th>
+        <td>No standing containment directive established by this file.</td>
+      </tr>
+      <tr>
+        <th>Next Review</th>
+        <td>Pending assignment of lead investigator.</td>
+      </tr>
+    </table>
+    <div class="notice">
+      IMPORTANT: This file does not authorize an attempt to retrieve the subject for psychiatric readmission.
+      Any change in research status or handling protocol requires a new, documented review.
+    </div>
+
+    <p class="section-label">08 / Investigator's Working Assessment</p>
+    <p>
+      The current evidence is sufficient to warrant dedicated investigation into the possibility of a
+      divine or kupua classification, but not sufficient to establish the subject's exact nature,
+      origin, lineage, or abilities. These remain open questions.
+    </p>
+    <p>
+      The investigation shall proceed with the subject's identity treated as known only to the extent
+      recorded in Section 01. All further conclusions must be supported by newly gathered evidence.
+    </p>
+
+    <div class="footer">
+      <span>DAI-0346 // RESTRICTED RESEARCH ARCHIVE</span>
+      <button onclick="endSession()">CLOSE FILE</button>
+    </div>
+    <div class="footnote">This record is a work of fiction. Unauthorized access or distribution is prohibited within the
+      fictional agency.</div>
+  </main>
+  <script>
+    document.getElementById("access-time").textContent = new Date().toLocaleString();
+    function endSession() {
+      const panel = document.getElementById("case");
+      panel.style.opacity = ".12";
+      panel.style.pointerEvents = "none";
+      const notice = document.createElement("div");
+      notice.textContent = "SESSION TERMINATED";
+      notice.style.cssText = "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#a52e32;font-family:monospace;font-size:20px;letter-spacing:4px;z-index:100";
+      document.body.appendChild(notice);
+    }
+  </script>
+</body>
+
+</html>

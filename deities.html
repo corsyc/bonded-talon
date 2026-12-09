@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>REFERENCE FILE — Divine Hierarchy</title>
+  <style>
+    :root {
+      --paper: #0a0a0c;
+      --paper-raised: #06060a;
+      --ink: #807ed8;
+      --ink-faded: rgb(152, 158, 236);
+      --rule: #fefeff;
+      --stamp-red: #9c2b21;
+      --amber: #c5c5c5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.6;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .025) 0, rgba(255, 255, 255, .025) 1px, transparent 1px, transparent 3px);
+      z-index: 50;
+    }
+
+    .case-wrap {
+      max-width: 720px;
+      margin: 48px auto;
+      padding: 36px 40px 28px;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      position: relative;
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .case-heading {
+      min-width: 0;
+    }
+
+    .case-head-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: 22px;
+      letter-spacing: 2px;
+      margin: 0 0 4px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .case-meta {
+      background: rgba(0, 0, 0, .82);
+      border: 1px solid rgba(156, 43, 33, .8);
+      color: #ff5a4d;
+      font-size: 10px;
+      line-height: 1.7;
+      letter-spacing: 1px;
+      text-align: left;
+      padding: 8px 10px;
+      min-width: 220px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
+      text-shadow: 0 0 4px rgba(255, 90, 77, .25);
+    }
+
+    .case-meta strong {
+      color: #ff7d74;
+      font-weight: 700;
+    }
+
+    .case-stamp {
+      display: inline-block;
+      margin: 0 0 12px auto;
+      border: 2px solid var(--stamp-red);
+      color: var(--stamp-red);
+      background: rgba(156, 43, 33, .06);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      padding: 6px 12px;
+      transform: rotate(7deg) skewX(-6deg);
+      opacity: .9;
+      box-shadow: 0 0 0 1px rgba(156, 43, 33, .25);
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--amber);
+      margin: 26px 0 6px;
+      border-bottom: 1px dotted var(--rule);
+      padding-bottom: 4px;
+    }
+
+    p {
+      font-size: 14px;
+      margin: 0 0 12px;
+    }
+
+    .tree-wrap {
+      border: 1px solid var(--rule);
+      background: #09090a;
+      padding: 14px 12px;
+      margin: 12px 0 8px;
+      overflow-x: auto;
+    }
+
+    .tree-root,
+    .tree a {
+      display: inline-block;
+      background: #09090a;
+      border: 1px solid var(--rule);
+      padding: 7px 10px;
+      color: var(--ink-faded);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    .tree-root {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .tree,
+    .tree ol {
+      list-style: none;
+      margin: 0;
+      padding-left: 24px;
+    }
+
+    .tree {
+      padding-top: 8px;
+    }
+
+    .tree li {
+      border-left: 1px solid var(--rule);
+      padding: 7px 0 0 16px;
+      position: relative;
+    }
+
+    .tree li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 22px;
+      width: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .tree li:last-child {
+      border-left-color: transparent;
+    }
+
+    .tree a:hover {
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .tree .outside {
+      border-left: 1px dashed var(--stamp-red);
+      margin-top: 8px;
+    }
+
+    .tree .outside::before {
+      border-top-style: dashed;
+      border-color: var(--stamp-red);
+    }
+
+    .tree .outside a {
+      border-color: var(--stamp-red);
+      color: #ff7d74;
+    }
+
+    .tree .outside small {
+      display: block;
+      color: var(--ink-faded);
+      font-size: 9px;
+      letter-spacing: 0;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--amber);
+      border: 1px dashed var(--stamp-red);
+      background: rgba(156, 43, 33, .06);
+      padding: 9px 11px;
+      margin: 12px 0;
+    }
+
+    .note::before {
+      content: "RESEARCH NOTE — ";
+      color: var(--ink-faded);
+    }
+
+    .ladder {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .tier {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      background: #09090a;
+      border: 1px solid var(--rule);
+      padding: 11px 12px;
+    }
+
+    .rank {
+      font-size: 11px;
+      color: var(--ink-faded);
+      letter-spacing: 1px;
+      padding-top: 2px;
+    }
+
+    .tier h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tier p {
+      font-size: 12px;
+      color: var(--ink-faded);
+      margin: 0;
+    }
+
+    .tier .entry {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dotted var(--rule);
+      font-size: 11px;
+      color: var(--amber);
+    }
+
+    .entry b {
+      font-size: 9px;
+      color: var(--ink-faded);
+      letter-spacing: .5px;
+      font-weight: 400;
+      margin-right: 6px;
+    }
+
+    .logout-bar {
+      display: flex;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+      margin-top: 30px;
+      padding-top: 18px;
+    }
+
+    .logout-bar a {
+      font-size: 11px;
+      color: var(--ink-faded);
+      text-decoration: underline;
+      margin-right: auto;
+    }
+
+    .logout-bar button {
+      background: transparent;
+      border: 1px solid var(--stamp-red);
+      color: var(--stamp-red);
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    .logout-bar button:hover {
+      background: var(--stamp-red);
+      color: var(--paper);
+    }
+
+    .footnote {
+      font-size: 10.5px;
+      color: var(--ink-faded);
+      text-align: center;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    .redacted {
+      background: #1a1a1a;
+      color: #1a1a1a;
+      padding: 0 2px;
+      user-select: none;
+    }
+
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    @media (max-width:600px) {
+      .case-wrap {
+        margin: 20px 12px;
+        padding: 24px 18px;
+      }
+
+      .case-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .case-head-right {
+        align-items: flex-start;
+        width: 100%;
+      }
+
+      .case-meta {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .tree,
+      .tree ol {
+        padding-left: 16px;
+      }
+
+      .tree li {
+        padding-left: 12px;
+      }
+
+      .tree li::before {
+        width: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanlines"></div>
+  <main class="case-wrap">
+    <header class="case-header">
+      <div class="case-heading">
+        <h1>DIVINE HIERARCHY</h1>
+        <div style="font-size:12px;color:var(--ink-faded);letter-spacing:1px;">REFERENCE NO. 0001 — DIVINITY / COSMOLOGY
+        </div>
+      </div>
+      <div class="case-head-right">
+        <div class="case-stamp">REFERENCE</div>
+        <div class="case-meta">
+          Status: <strong>WORKING MODEL</strong><br>
+          Clearance: BADGE ID <strong>MaatZikora</strong><br>
+          Accessed: <span id="access-time"></span>
+        </div>
+      </div>
+    </header>
+
+    <p>This file records the known divine order and related classifications. Rank, origin, and raw power are not always
+      the same thing; disputed placements remain provisional.</p>
+
+    <p class="section-label">Hierarchy Tree</p>
+    <div class="tree-wrap">
+      <div class="tree-root">DIVINE ORDER</div>
+      <ol class="tree">
+        <li><a href="#main-god">01 &middot; MAGNA - "Mother"</a>
+          <ol>
+            <li><a href="#inferior-gods">02 &middot; Devas - "Children"</a>
+              <ol>
+                <li><a href="#demigods">03 &middot; Kupua - "Sons of the Devas"</a>
+                  <ol>
+                    <li><a href="#ascended">04 &middot; Divus - "Those with great will"</a>
+                      <ol>
+                        <li><a href="#god-blood">05 &middot; Ichorus - "The Blood of the Deities"</a></li>
+                      </ol>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+        <li class="outside"><a href="#powerful-beings">06 &middot; Dunamis<small>Outside the direct divine
+              order</small></a></li>
+      </ol>
+    </div>
+    <div class="note">
+      Dunamis are a separate category, not a lower divine rank.</div>
+
+    <p class="section-label">Order of Being</p>
+    <div class="ladder">
+      <section class="tier" id="main-god">
+        <div class="rank">01</div>
+        <div>
+          <h3>MAGNA</h3>
+          <p>The highest divine authority: the "Mother" of all existence. We believe she is the universe or mother
+            nature itself.</p>
+        </div>
+      </section>
+      <section class="tier" id="inferior-gods">
+        <div class="rank">02</div>
+        <div>
+          <h3>Devas</h3>
+          <p>Deities who hold authority over particular domains or serve beneath Magna. They are all "Children" of hers,
+            some were created with a particular purpose, others were created from the seeds of disbalance.</p>
+          <div class="entry"><b>KNOWN FIGURE</b>Sinister Seven, Seven Virtuous, and stand-alone Devas</div>
+        </div>
+      </section>
+      <section class="tier" id="demigods">
+        <div class="rank">03</div>
+        <div>
+          <h3>Kupua</h3>
+          <p>Children of Devas. Born in a mortal body, gifted by their divine parentage to fllowthe path chosen for
+            them. They usually develop powers later on in their lives. Not usually immortal, just live longer than
+            usual, and survive.</p>
+          <div class="entry"><b>KNOWN FIGURE</b>Rufous "John Doe" the Wolf; Other historical figures</div>
+        </div>
+      </section>
+      <section class="tier" id="ascended">
+        <div class="rank">04</div>
+        <div>
+          <h3>Divus</h3>
+          <p>Beings born as normal mortals, yet through their will the universe has recognized their power and allowed
+            them to go beyond mortal limitations.</p>
+          <div class="entry"><b>KNOWN FIGURE</b> <span class="redacted">Okuronuhi</span></div>
+        </div>
+      </section>
+      <section class="tier" id="god-blood">
+        <div class="rank">05</div>
+        <div>
+          <h3>Ichorus</h3>
+          <p>Mortals born with divine blood in their lineage. Ichorus are not like Kupuas; they are usually not as
+            powerful. Many times, these beings are unaware of their heritage and never unlock their full power.</p>
+          <div class="entry"><b>KNOWN FIGURE</b> <span class="redacted">Kiiro</span></div>
+        </div>
+      </section>
+      <section class="tier" id="powerful-beings">
+        <div class="rank">06</div>
+        <div>
+          <h3>Dunamis</h3>
+          <p>Mortals with incredibly powerful abilities, but yet are not created by divine entities. While they have
+            such power, these beings never achieve the deity status, simply remaining as strong mortals. Most times,
+            they are blessed by the deities to have such powers.</p>
+          <div class="entry"><b>KNOWN FIGURE</b>Vimal, <span class="redacted">Oboha</span>*</div>
+          <div class="note">
+            * We are still unsure about this.
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+
+    <p class="section-label">Cross-Referenced Files</p>
+    <p>Kupua — Rufous the Wolf: <a href="kupua.html" style="color:var(--amber);">open file</a></p>
+
+    <footer class="logout-bar">
+      <a href="files.html">&larr; Back to folder</a>
+      <button onclick="endSession()">END SESSION</button>
+    </footer>
+    <div class="footnote">Working reference. Names, titles, and relationships remain subject to revision.</div>
+  </main>
+  <script>
+    document.getElementById("access-time").textContent = new Date().toLocaleString();
+    function endSession() {
+      document.querySelector(".case-wrap").style.opacity = "0.15";
+      document.querySelector(".case-wrap").style.pointerEvents = "none";
+      var notice = document.createElement("div");
+      notice.textContent = "SESSION TERMINATED";
+      notice.style.cssText = "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#9c2b21;font-family:monospace;font-size:20px;letter-spacing:4px;z-index:100;";
+      document.body.appendChild(notice);
+    }
+  </script>
+</body>
+
+</html>
